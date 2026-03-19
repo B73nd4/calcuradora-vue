@@ -1,47 +1,47 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { reactive } from "vue";
+
+const estado = reactive({
+  numero1:0,
+  numero2: 0,
+  resultado:0,
+  operador:'+',
+})
+
+function calcular() {
+  if (estado.operador === '+') {
+    estado.resultado = estado.numero1 + estado.numero2
+  } else if (estado.operador === '-')   {
+    estado.resultado = estado.numero1 - estado.numero2
+  } else if (estado.operador ==='*') {
+    estado.resultado = estado.numero1 * estado.numero2
+  } else if (estado.operador === '/') {
+    estado.resultado = estado.numero1 / estado.numero2
+  }
+}
 </script>
 
+
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+<div class="container text-center">
+  <h1 class="pt-5">Calculadora Aritmética:</h1>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <form class="d-flex flex-column align-items-center gap-2">
+      <input type="number" class="form-control w-25" @input="evento => {estado.numero1 = Number(evento.target.value); calcular()}">
+      <select class="form-select select-w" @change="evento => { estado.operador = evento.target.value; calcular()}">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+      </select>
+      <input type="number" class="form-control w-25" @input="evento => {estado.numero2 = Number(evento.target.value); calcular()}">
+    <p class="h5 fst-italic">O resultado é: {{ estado.resultado }}</p>
+  </form>
+</div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
+  .select-w{
+    width: 100px;
   }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
 </style>
